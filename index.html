@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Strength Analyzer</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(-45deg, #667eea, #764ba2, #6a11cb, #2575fc);
+        background-size: 400% 400%;
+        animation: gradientBG 10s ease infinite;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .container {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        width: 300px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 16px;
+    }
+
+    .strength-bar {
+        height: 10px;
+        border-radius: 5px;
+        margin-top: 15px;
+        background: #ddd;
+        overflow: hidden;
+    }
+
+    .strength {
+        height: 100%;
+        width: 0%;
+        transition: 0.3s;
+    }
+
+    .weak { background: red; width: 33%; }
+    .medium { background: orange; width: 66%; }
+    .strong { background: limegreen; width: 100%; }
+
+    .text {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Password Analyzer</h2>
+    <input type="password" id="password" placeholder="Enter password" oninput="checkStrength()">
+    
+    <div class="strength-bar">
+        <div id="strength" class="strength"></div>
+    </div>
+
+    <div id="text" class="text"></div>
+</div>
+
+<script>
+function checkStrength() {
+    let password = document.getElementById("password").value;
+    let strength = document.getElementById("strength");
+    let text = document.getElementById("text");
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    strength.className = "strength";
+
+    if (password.length === 0) {
+        text.innerHTML = "";
+        strength.style.width = "0%";
+        return;
+    }
+
+    if (score <= 1) {
+        strength.classList.add("weak");
+        text.innerHTML = "Weak Password ❌";
+    } else if (score === 2 || score === 3) {
+        strength.classList.add("medium");
+        text.innerHTML = "Medium Password ⚠️";
+    } else {
+        strength.classList.add("strong");
+        text.innerHTML = "Strong Password ✅";
+    }
+}
+</script>
+
+</body>
+</html>
